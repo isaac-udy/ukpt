@@ -26,6 +26,7 @@ plugins {
 
 private val libs = versionCatalogs.named("libs")
 private val androidCompileSdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()
+private val androidCompileSdkMinor = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
 private val androidMinSdk = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
 
 base {
@@ -37,7 +38,9 @@ base {
 kotlin {
     @Suppress("UnstableApiUsage")
     androidLibrary {
-        compileSdk = androidCompileSdk
+        compileSdk {
+            version = release(androidCompileSdk) { minorApiLevel = androidCompileSdkMinor }
+        }
         minSdk = androidMinSdk
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {

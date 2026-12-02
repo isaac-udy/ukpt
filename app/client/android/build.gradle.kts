@@ -10,12 +10,15 @@ plugins {
 
 private val projectNamespace = providers.gradleProperty("ukpt.projectNamespace").get()
 private val androidCompileSdk = libs.versions.android.compileSdk.get().toInt()
+private val androidCompileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 private val androidMinSdk = libs.versions.android.minSdk.get().toInt()
 private val androidTargetSdk = libs.versions.android.targetSdk.get().toInt()
 
 android {
     namespace = projectNamespace
-    compileSdk = androidCompileSdk
+    compileSdk {
+        version = release(androidCompileSdk) { minorApiLevel = androidCompileSdkMinor }
+    }
 
     defaultConfig {
         applicationId = projectNamespace
