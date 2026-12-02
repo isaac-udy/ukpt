@@ -1,10 +1,9 @@
 ---
 name: ukpt-server-packaging
 description: >-
-  Build, verify, and deploy the server fat jar — buildFatJar, runtime
-  service-file collision checks, Shadow 9.1.0's mergeServiceFiles() silently not
-  merging, smokeTestFatJar, and the installDist development distribution and its
-  archive naming. Use when packaging or deploying the server.
+  Build, verify, and deploy the server fat jar — buildFatJar, the fat jar's
+  ServiceLoader manifest check, smokeTestFatJar, and the installDist development
+  distribution and its archive naming. Use when packaging or deploying the server.
 ---
 
 # ukpt-server-packaging
@@ -16,16 +15,12 @@ Postgres, its per-platform binaries and `:platform:server:development` are filte
 Shadow jar (`ukpt.server-packaging`). `run` and the tests are unaffected — they use the normal
 runtime classpath.
 
-## Service-file collision check
+## ServiceLoader manifest check
 
-`verifyRuntimeServiceFiles` (part of `check`, and gates `shadowJar`) fails when two runtime
-dependencies declare the same `META-INF/services` path, since packaging keeps only one copy.
-`flyway-core` and `flyway-database-postgresql` collide;
-`app/server/src/main/resources/META-INF/services/` contains a hand-merged copy (the directory's README
-says when to regenerate the copy).
-
-**Do not trust Shadow's `mergeServiceFiles()`**: it is called and, on 9.1.0, does not merge —
-verify by extracting the file from a built jar.
+`verifyFatJarServiceFiles` (part of `check`, and run by `buildFatJar`) fails when a
+`META-INF/services` file in the fat jar omits a provider that a packaged dependency declares at the
+same path. `flyway-core`, `flyway-database-postgresql` and `flyway-database-cockroachdb` declare the
+same Flyway plugin manifest; Shadow's `mergeServiceFiles()` merges the three files into one. The report is `app/server/build/reports/packaging/fat-jar-service-files.txt`.
 
 ## Smoke test
 
