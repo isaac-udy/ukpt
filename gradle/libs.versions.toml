@@ -18,7 +18,7 @@ kotlinx-browser = "0.5.0"
 koin = "4.2.2"
 ksp = "2.3.14"
 ktor = "3.6.2"
-logback = "1.5.37"
+logback = "1.6.8"
 # Not applied anywhere — the Ktor plugin applies Shadow — but build-logic compiles against the
 # ShadowJar type, and Ktor keeps Shadow out of its consumable compile metadata. Keep this equal to
 # the version Ktor brings: `./gradlew :app:server:buildEnvironment | grep shadow`.
