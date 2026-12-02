@@ -99,7 +99,7 @@ jobs:
 
   ios:
     name: iOS targets
-    runs-on: macos-latest
+    runs-on: macos-26
     timeout-minutes: 45
     steps:
       - name: Check out code
