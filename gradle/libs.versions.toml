@@ -1,5 +1,5 @@
 [versions]
-agp = "9.2.1"
+agp = "9.4.1"
 android-compileSdk = "37"
 android-compileSdkMinor = "1"
 android-minSdk = "24"
@@ -16,7 +16,7 @@ kotlinx-datetime = "0.8.0"
 kotlinx-io = "0.9.1"
 kotlinx-browser = "0.5.0"
 koin = "4.2.2"
-ksp = "2.3.9"
+ksp = "2.3.14"
 ktor = "3.5.2"
 logback = "1.5.37"
 # Not applied anywhere — the Ktor plugin applies Shadow — but build-logic compiles against the
