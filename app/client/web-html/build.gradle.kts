@@ -25,16 +25,6 @@ kotlin {
         binaries.executable()
     }
 
-    compilerOptions {
-        // Match the KMP convention plugins so this module can consume the feature clients, whose
-        // output is marked pre-release by these preview features.
-        freeCompilerArgs.addAll(
-            "-Xcontext-parameters",
-            "-Xexplicit-backing-fields",
-            "-Xexpect-actual-classes",
-        )
-    }
-
     sourceSets {
         jsMain.dependencies {
             implementation(projects.feature.core.client)

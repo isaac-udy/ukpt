@@ -49,16 +49,9 @@ android {
 }
 
 // Configured on the Kotlin compile tasks so it works with AGP 9's built-in Kotlin.
-// The preview-feature flags match the KMP convention plugins so this module can consume
-// :app:client, whose output is marked pre-release by those features.
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
         jvmTarget.set(JvmTarget.JVM_17)
-        freeCompilerArgs.addAll(
-            "-Xcontext-parameters",
-            "-Xexplicit-backing-fields",
-            "-Xexpect-actual-classes",
-        )
     }
 }
 
