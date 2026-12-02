@@ -44,7 +44,7 @@ kotlin {
         minSdk = androidMinSdk
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
 
@@ -53,7 +53,7 @@ kotlin {
         // bytecode but not the target's published metadata, leaving ukpt.jvm-base-pinned consumers
         // unable to consume (or inline from) a jvm() variant floated to the ambient JDK.
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
 

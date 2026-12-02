@@ -66,7 +66,7 @@ kotlin {
     if ("jvm" in hosts) {
         jvm {
             compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_11)
+                jvmTarget.set(JvmTarget.JVM_17)
             }
         }
     }
@@ -82,7 +82,7 @@ kotlin {
         minSdk = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
         if ("android" in hosts) withHostTestBuilder {}
     }
