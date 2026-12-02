@@ -73,7 +73,9 @@ object ServiceFileMerge {
         }
         appendLine()
         appendLine(
-            "Fix: shadowJar must call mergeServiceFiles() (ukpt.server-packaging).",
+            "Fix: delete the module's own copy of each listed manifest under src/main/resources/META-INF/services, " +
+                "or add the missing providers to that copy. shadowJar must call mergeServiceFiles() " +
+                "(ukpt.server-packaging).",
         )
     }
 }
