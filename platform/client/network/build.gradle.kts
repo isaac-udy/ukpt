@@ -5,7 +5,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "platform.network"
     }
     sourceSets {

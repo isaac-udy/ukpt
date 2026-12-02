@@ -12,7 +12,7 @@ tasks.withType<Test>().matching { it.name == "jvmTest" || it.name == "checkTest"
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "platform.design"
     }
     sourceSets {

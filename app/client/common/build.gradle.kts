@@ -7,7 +7,7 @@ private val projectNamespace = providers.gradleProperty("ukpt.projectNamespace")
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         // Distinct from the application module's namespace (AGP 9 requires unique namespaces).
         namespace = "$projectNamespace.common"
     }

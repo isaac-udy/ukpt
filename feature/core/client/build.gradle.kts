@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "feature.core.client"
     }
     sourceSets {

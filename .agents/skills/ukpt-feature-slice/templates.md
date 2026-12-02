@@ -14,7 +14,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "feature.<name>.api"
     }
     sourceSets {
@@ -64,7 +64,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "feature.<name>.client"
     }
     sourceSets {

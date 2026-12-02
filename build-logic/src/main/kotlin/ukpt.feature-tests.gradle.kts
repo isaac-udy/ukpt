@@ -14,7 +14,7 @@ import ukpt.ArchiveNaming
  * | Host      | Target                 | Task                                |
  * |-----------|------------------------|-------------------------------------|
  * | `jvm`     | `jvm()`                | `subcutaneousJvmTest`               |
- * | `android` | `androidLibrary`       | `subcutaneousAndroidHostTest`       |
+ * | `android` | `android`              | `subcutaneousAndroidHostTest`       |
  * | `ios`     | `iosSimulatorArm64()`  | `subcutaneousIosSimulatorArm64Test` |
  * | `wasmJs`  | `wasmJs { browser() }` | `subcutaneousWasmJsTest`            |
  * | `js`      | `js { browser() }`     | `subcutaneousJsTest`                |
@@ -72,7 +72,7 @@ kotlin {
     }
 
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = project.path.removePrefix(":").replace(':', '.').replace('-', '_')
         compileSdk {
             version = release(libs.findVersion("android-compileSdk").get().requiredVersion.toInt()) {

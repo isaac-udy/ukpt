@@ -11,11 +11,7 @@ import ukpt.ArchiveNaming
  * Configures: archive naming, all KMP targets (Android, iOS, JVM, WasmJS), compiler options,
  * Android defaults, and the test category tasks (ukpt.test-categories).
  *
- * The Android target is configured via the `kotlin { androidLibrary { } }` accessor. Both
- * submodules use the same name, and it resolves on every AGP 9.x (the `android` alias only
- * exists from 9.1), so the three composite builds share one spelling.
- *
- * Consuming modules set their Android `namespace` via `kotlin { androidLibrary { namespace = ... } }`.
+ * Consuming modules set their Android `namespace` via `kotlin { android { namespace = ... } }`.
  */
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
@@ -37,7 +33,7 @@ base {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         compileSdk {
             version = release(androidCompileSdk) { minorApiLevel = androidCompileSdkMinor }
         }

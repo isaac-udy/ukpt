@@ -10,7 +10,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "platform.testing.subcutaneous"
         withHostTestBuilder {}
     }

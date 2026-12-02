@@ -37,7 +37,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         // Host (JVM) unit-test component — Paparazzi attaches its record/verify tasks here and
         // reads the KMP `androidHostTest` source set.
         withHostTestBuilder {

@@ -13,7 +13,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         // The AGP KMP library plugin disables Android resource processing by default, and with it
         // the module's assets artifact. Compose Multiplatform packages this module's
         // `composeResources` (strings .cvr, fonts, drawables) as Android *assets*, so without this
