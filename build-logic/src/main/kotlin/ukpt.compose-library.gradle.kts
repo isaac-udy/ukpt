@@ -30,7 +30,7 @@ kotlin {
     }
 }
 
-// Compose 1.12 fails this check for every wasmJs test compilation that depends on Skiko, which every
+// Compose 1.13 fails this check for every wasmJs test compilation that depends on Skiko, which every
 // Compose library's does. The constraint it guards is real only for runComposeUiTest (CMP-4906):
 // Skiko's wasm runtime is loaded by the webpack bundle an executable produces. Plain kotlin.test
 // suites run in the browser without one, and a library declaring `binaries.executable()` would only
