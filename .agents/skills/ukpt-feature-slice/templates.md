@@ -452,12 +452,10 @@ val <name>ClientDependencies = module {
    module and snapshots it (`ClientUi.Composable.previewsAreSnapshotTested` looks for a `@SnapshotTest`
    class in `androidHostTest`); the `@Preview` on `<Name>ScreenPreview` (§5) satisfies
    `ClientUi.Composable.screenContentPreview`. No per-screen test files are needed.
-3. Record and verify the new module's goldens. **`--no-configuration-cache` is required** — under the
-   configuration cache the R class is dropped from the test runtime classpath and every snapshot test dies with
-   `ClassNotFoundException: <module>.R`:
+3. Record and verify the new module's goldens:
    ```
-   ./gradlew :feature:<name>:client:recordPaparazzi --no-configuration-cache
-   ./gradlew :feature:<name>:client:snapshotTest --no-configuration-cache
+   ./gradlew :feature:<name>:client:recordPaparazzi
+   ./gradlew :feature:<name>:client:snapshotTest
    ```
    Goldens are grouped by the preview's declaring package and function name, e.g.
    `src/androidHostTest/snapshots/images/feature/<name>/client/ui/<Name>ScreenPreview.png`. Two previews resolving to

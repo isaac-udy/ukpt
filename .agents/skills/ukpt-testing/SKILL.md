@@ -441,7 +441,7 @@ A task name given without a module path runs in every module that has it:
 ./gradlew subcutaneousJvmTest       # or the task of another host in ukpt.subcutaneousHosts
 ./gradlew componentTest     # also runs each :client module's jsTest
 ./gradlew wiringTest checkTest adapterTest endToEndTest
-./gradlew snapshotTest --no-configuration-cache
+./gradlew snapshotTest
 ```
 
 One module: `./gradlew :feature:core:client:unitTest`. On the JVM and the Android host the category annotations apply
@@ -471,18 +471,18 @@ request (`ukpt-verify`, "CI"). Run builds one at a time.
 | --- | --- |
 | A ViewModel, its State, or what it calls in `client.domain`/`client.data` | `:feature:<name>:tests:subcutaneousJvmTest` (the first host in `ukpt.subcutaneousHosts`) |
 | A `@Urpc` service, `server.domain` or `server.data` | `:feature:<name>:tests:subcutaneousJvmTest`; `adapterTest` in the module whose storage changed |
-| A `[Name]ScreenContent`, its tags, or a robot | `:feature:<name>:client:componentTest` and `:feature:<name>:client:snapshotTest --no-configuration-cache` |
+| A `[Name]ScreenContent`, its tags, or a robot | `:feature:<name>:client:componentTest` and `:feature:<name>:client:snapshotTest` |
 | A Compose HTML screen | `:feature:<name>:client:jsTest` |
 | Logic with a Unit Test | that module's `unitTest` |
 | A Koin module or a constructor | `wiringTest` |
-| Design tokens or `ukpt-design.css` | `checkTest` and `:platform:client:design:snapshotTest --no-configuration-cache` |
+| Design tokens or `ukpt-design.css` | `checkTest` and `:platform:client:design:snapshotTest` |
 | Navigation between screens, `App.kt`, or a screen in a journey | `:app:client:desktop:endToEndTest` |
 | `commonMain` code that iOS compiles | `:app:client:common:compileKotlinIosSimulatorArm64` |
 
 Then `verifyArchitecture` and `validateTemplate`.
 
 **Snapshots.** Verify only the modules whose previews changed. Record
-(`recordPaparazzi --no-configuration-cache`) only after an intended visual change, in that module,
+(`recordPaparazzi`) only after an intended visual change, in that module,
 and open the changed golden images before committing them. The snapshot test JVM runs in locale
 `en-US` and time zone `UTC` on every machine; the Gradle properties `ukpt.snapshotLocale` and
 `ukpt.snapshotTimeZone` in `gradle.properties` change the pair.
@@ -499,7 +499,7 @@ forced to run (`--rerun`), in seconds:
 | `:feature:core:client:componentTest -x jsTest` | 7 |
 | `:feature:core:client:jsTest` | 5 |
 | `:feature:core:client:unitTest` | 5 |
-| `:feature:core:client:snapshotTest --no-configuration-cache` | 13–32 |
+| `:feature:core:client:snapshotTest` | 13–32 |
 | `:app:client:desktop:endToEndTest` | 10 |
 | `wiringTest`, every module | 9 |
 | every category except snapshots, every module, one invocation | 30 |

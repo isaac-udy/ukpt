@@ -141,15 +141,15 @@ Scaffold doc pipeline only (see "Orient first"): a module without Paparazzi has 
 re-record — verify the identity by running the app and looking at it instead.
 
 ```
-./gradlew :platform:client:design:recordPaparazzi --no-configuration-cache --max-workers=2
-./gradlew :platform:client:design:verifyPaparazzi --no-configuration-cache --max-workers=2
+./gradlew :platform:client:design:recordPaparazzi --max-workers=2
+./gradlew :platform:client:design:verifyPaparazzi --max-workers=2
 ```
 
 Then **look at the goldens** — a green snapshot run only proves determinism, not that the identity
 renders as intended. Feature goldens change too, since screens render on the new palette:
 
 ```
-./gradlew :feature:<name>:client:recordPaparazzi --no-configuration-cache --max-workers=2
+./gradlew :feature:<name>:client:recordPaparazzi --max-workers=2
 ```
 
 Review those diffs rather than accepting them wholesale.
@@ -198,8 +198,8 @@ function names are load-bearing**: renaming one renames its golden and breaks th
 ## Step 2 — Record and verify
 
 ```
-./gradlew :platform:client:design:recordPaparazzi --no-configuration-cache --max-workers=2
-./gradlew :platform:client:design:verifyPaparazzi --no-configuration-cache --max-workers=2
+./gradlew :platform:client:design:recordPaparazzi --max-workers=2
+./gradlew :platform:client:design:verifyPaparazzi --max-workers=2
 ```
 
 `verifyPaparazzi` also runs `DesignSystemDocImagesTest`, which fails if the page links to an image
@@ -210,8 +210,6 @@ that doesn't exist — so a filename typo or a renamed method is caught here rat
 
 ## Gotchas
 
-- **`--no-configuration-cache` on every Paparazzi task.** Paparazzi's resource-preparation task can't
-  be stored in the configuration cache.
 - **Composables under test must be at least `internal`**, not `private`, or the host-test source set
   can't call the composables.
 - **Don't add navigation or DI to this module.** `DesignSystemRules.noNavigationOrDi` enforces it. A

@@ -221,8 +221,7 @@ Snapshots are preview-driven: `PreviewSnapshotTest` (in `src/androidHostTest/`) 
   (`dev.isaacudy.udytils.snapshot.SnapshotRule`) provides `snapshot.screen { }` and
   `snapshot.component { }`.
 * **Note:** Record golden images after adding or changing a preview, then verify they match
-  (goldens are committed under `src/androidHostTest/snapshots/images/`). Both tasks need
-  `--no-configuration-cache` (the cache drops the R class from the test classpath):
+  (goldens are committed under `src/androidHostTest/snapshots/images/`):
 
   ```
   ./gradlew :feature:core:client:recordPaparazzi
