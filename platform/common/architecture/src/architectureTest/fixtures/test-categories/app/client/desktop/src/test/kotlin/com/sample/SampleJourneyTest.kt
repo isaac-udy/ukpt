@@ -3,6 +3,7 @@ package com.sample
 import androidx.compose.ui.test.v2.runComposeUiTest
 import feature.sample.tests.onSampleScreen
 import org.koin.compose.KoinApplication
+import org.koin.dsl.koinConfiguration
 import platform.testing.EndToEndTest
 import platform.testing.robots.asUser
 import platform.testing.subcutaneous.inProcessServer
@@ -15,7 +16,7 @@ class SampleJourneyTest {
     fun `the seeded item shows`() = inProcessServer(::serverDependencies) {
         runComposeUiTest {
             setContent {
-                KoinApplication(application = { modules(clientDependencies + clientEdges) }) {
+                KoinApplication(configuration = koinConfiguration { modules(clientDependencies + clientEdges) }) {
                     AppContent()
                 }
             }
