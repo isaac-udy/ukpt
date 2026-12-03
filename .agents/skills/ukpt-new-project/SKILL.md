@@ -142,8 +142,8 @@ drop the deleted web client's line) first, then the project-specific checks:
 
 ```
 ./gradlew :platform:common:architecture:verifyArchitecture
-./gradlew :feature:core:client:verifyPaparazzi --no-configuration-cache
-./gradlew :platform:client:design:verifyPaparazzi --no-configuration-cache
+./gradlew :feature:core:client:verifyPaparazzi
+./gradlew :platform:client:design:verifyPaparazzi
 ./gradlew validateTemplate
 
 # Canvas client, if kept:

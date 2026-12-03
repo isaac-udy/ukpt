@@ -11,11 +11,7 @@ import ukpt.ArchiveNaming
  * Configures: archive naming, all KMP targets (Android, iOS, JVM, WasmJS), compiler options,
  * Android defaults, and the test category tasks (ukpt.test-categories).
  *
- * The Android target is configured via the `kotlin { androidLibrary { } }` accessor. Both
- * submodules use the same name, and it resolves on every AGP 9.x (the `android` alias only
- * exists from 9.1), so the three composite builds share one spelling.
- *
- * Consuming modules set their Android `namespace` via `kotlin { androidLibrary { namespace = ... } }`.
+ * Consuming modules set their Android `namespace` via `kotlin { android { namespace = ... } }`.
  */
 plugins {
     id("org.jetbrains.kotlin.multiplatform")
@@ -26,6 +22,7 @@ plugins {
 
 private val libs = versionCatalogs.named("libs")
 private val androidCompileSdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()
+private val androidCompileSdkMinor = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
 private val androidMinSdk = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
 
 base {
@@ -36,12 +33,14 @@ base {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
-        compileSdk = androidCompileSdk
+    android {
+        compileSdk {
+            version = release(androidCompileSdk) { minorApiLevel = androidCompileSdkMinor }
+        }
         minSdk = androidMinSdk
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
 
@@ -50,7 +49,7 @@ kotlin {
         // bytecode but not the target's published metadata, leaving ukpt.jvm-base-pinned consumers
         // unable to consume (or inline from) a jvm() variant floated to the ambient JDK.
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
 

@@ -25,16 +25,6 @@ kotlin {
         binaries.executable()
     }
 
-    compilerOptions {
-        // Match the KMP convention plugins so this module can consume :app:client:common,
-        // whose output is marked pre-release by these preview features.
-        freeCompilerArgs.addAll(
-            "-Xcontext-parameters",
-            "-Xexplicit-backing-fields",
-            "-Xexpect-actual-classes",
-        )
-    }
-
     sourceSets {
         wasmJsMain.dependencies {
             implementation(projects.app.client.common)

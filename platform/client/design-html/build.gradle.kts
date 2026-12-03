@@ -15,7 +15,7 @@ val stylesheet = layout.projectDirectory.file("src/css/ukpt-design.css")
 kotlin {
     jvm {
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
     }
 

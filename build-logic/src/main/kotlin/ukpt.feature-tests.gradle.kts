@@ -14,7 +14,7 @@ import ukpt.ArchiveNaming
  * | Host      | Target                 | Task                                |
  * |-----------|------------------------|-------------------------------------|
  * | `jvm`     | `jvm()`                | `subcutaneousJvmTest`               |
- * | `android` | `androidLibrary`       | `subcutaneousAndroidHostTest`       |
+ * | `android` | `android`              | `subcutaneousAndroidHostTest`       |
  * | `ios`     | `iosSimulatorArm64()`  | `subcutaneousIosSimulatorArm64Test` |
  * | `wasmJs`  | `wasmJs { browser() }` | `subcutaneousWasmJsTest`            |
  * | `js`      | `js { browser() }`     | `subcutaneousJsTest`                |
@@ -66,19 +66,23 @@ kotlin {
     if ("jvm" in hosts) {
         jvm {
             compilerOptions {
-                jvmTarget.set(JvmTarget.JVM_11)
+                jvmTarget.set(JvmTarget.JVM_17)
             }
         }
     }
 
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = project.path.removePrefix(":").replace(':', '.').replace('-', '_')
-        compileSdk = libs.findVersion("android-compileSdk").get().requiredVersion.toInt()
+        compileSdk {
+            version = release(libs.findVersion("android-compileSdk").get().requiredVersion.toInt()) {
+                minorApiLevel = libs.findVersion("android-compileSdkMinor").get().requiredVersion.toInt()
+            }
+        }
         minSdk = libs.findVersion("android-minSdk").get().requiredVersion.toInt()
         @OptIn(ExperimentalKotlinGradlePluginApi::class)
         compilerOptions {
-            jvmTarget.set(JvmTarget.JVM_11)
+            jvmTarget.set(JvmTarget.JVM_17)
         }
         if ("android" in hosts) withHostTestBuilder {}
     }

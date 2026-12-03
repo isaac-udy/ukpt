@@ -13,7 +13,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         // The AGP KMP library plugin disables Android resource processing by default, and with it
         // the module's assets artifact. Compose Multiplatform packages this module's
         // `composeResources` (strings .cvr, fonts, drawables) as Android *assets*, so without this
@@ -30,7 +30,7 @@ kotlin {
     }
 }
 
-// Compose 1.12 fails this check for every wasmJs test compilation that depends on Skiko, which every
+// Compose 1.13 fails this check for every wasmJs test compilation that depends on Skiko, which every
 // Compose library's does. The constraint it guards is real only for runComposeUiTest (CMP-4906):
 // Skiko's wasm runtime is loaded by the webpack bundle an executable produces. Plain kotlin.test
 // suites run in the browser without one, and a library declaring `binaries.executable()` would only

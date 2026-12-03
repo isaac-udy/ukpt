@@ -15,7 +15,7 @@ private val architecture = ":platform:common:architecture"
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "$projectNamespace.telemetry"
     }
     sourceSets {

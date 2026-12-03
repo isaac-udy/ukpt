@@ -10,12 +10,15 @@ plugins {
 
 private val projectNamespace = providers.gradleProperty("ukpt.projectNamespace").get()
 private val androidCompileSdk = libs.versions.android.compileSdk.get().toInt()
+private val androidCompileSdkMinor = libs.versions.android.compileSdkMinor.get().toInt()
 private val androidMinSdk = libs.versions.android.minSdk.get().toInt()
 private val androidTargetSdk = libs.versions.android.targetSdk.get().toInt()
 
 android {
     namespace = projectNamespace
-    compileSdk = androidCompileSdk
+    compileSdk {
+        version = release(androidCompileSdk) { minorApiLevel = androidCompileSdkMinor }
+    }
 
     defaultConfig {
         applicationId = projectNamespace
@@ -40,22 +43,15 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
 // Configured on the Kotlin compile tasks so it works with AGP 9's built-in Kotlin.
-// The preview-feature flags match the KMP convention plugins so this module can consume
-// :app:client, whose output is marked pre-release by those features.
 tasks.withType<KotlinCompile>().configureEach {
     compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_11)
-        freeCompilerArgs.addAll(
-            "-Xcontext-parameters",
-            "-Xexplicit-backing-fields",
-            "-Xexpect-actual-classes",
-        )
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 

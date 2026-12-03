@@ -27,8 +27,8 @@ Follow the rules in [`platform/common/architecture/README.md`](./platform/common
 
 ## Toolchain & constraints
 
-- JDK target **11** (`jvmTarget = JVM_11`); Gradle **9.6.1** (wrapper). Exact dependency versions live in [`gradle/libs.versions.toml`](./gradle/libs.versions.toml).
-- **AGP tracks the latest stable** (9.2.1) because Compose Multiplatform 1.12+ maps to androidx Compose 1.12, whose AAR metadata requires AGP 9.1.0 and compileSdk 37. IntelliJ IDEA 2026.1 syncs AGP only up to 9.0.0, so Android work needs Android Studio until the IDE catches up. Compose stays current; AGP follows it.
+- JDK target **17** (`jvmTarget = JVM_17`); Gradle **9.9.3** (wrapper). Exact dependency versions live in [`gradle/libs.versions.toml`](./gradle/libs.versions.toml).
+- **AGP follows Compose** (9.4.1). Compose Multiplatform 1.13 maps to androidx Compose 1.13, whose AAR metadata requires AGP 9.1.0 and compileSdk 37.1 (`android-compileSdk` plus `android-compileSdkMinor`). AGP 9.5.x puts each plain JVM jar on the Android host-test classpath twice, which breaks the embedded Postgres in `subcutaneousAndroidHostTest`, so AGP stays on 9.4.x. IntelliJ IDEA 2026.1 syncs AGP only up to 9.0.0; Android work requires Android Studio.
 - `embedded-enro` and `embedded-udytils` are **composite (`includeBuild`) builds**. Gradle refuses to load two AGP versions in one build, so the AGP pin must be identical in all three catalogs; a Kotlin / Compose / AGP bump is made across all three repos together, not in isolation.
 - A Compose or androidx bump must run `:app:client:android:checkDebugAarMetadata`, not only `compileDebugKotlin`: the AAR metadata check is where minimum AGP and compileSdk are enforced, and it has no opt-out. The `ukpt-verify` sweep includes it.
 

@@ -7,7 +7,7 @@ plugins {
 
 kotlin {
     @Suppress("UnstableApiUsage")
-    androidLibrary {
+    android {
         namespace = "platform.ui"
     }
     sourceSets {

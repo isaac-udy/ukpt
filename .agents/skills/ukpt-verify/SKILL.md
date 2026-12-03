@@ -4,8 +4,7 @@ description: >-
   Compile and build every platform (client + server) and run tests — the
   six-target compile sweep, architecture rule verification, validateTemplate and
   template integrity, Paparazzi snapshot golden recording/verification,
-  per-module unit tests, iOS compile caveats, and --no-configuration-cache
-  requirements, and the CI workflow that runs the same sweep. Use before opening a
+  per-module unit tests, iOS compile caveats, and the CI workflow that runs the same sweep. Use before opening a
   pull request, to verify correctness across all targets.
 ---
 
@@ -24,7 +23,7 @@ parallel jobs:
 | Job | Runs |
 | --- | --- |
 | Rules and tests | `validateTemplate`, `verifyArchitecture`, `-p build-logic test`, every test category except snapshots, the Subcutaneous harness's own tests on the JVM, wasm and JS |
-| Snapshots | `snapshotTest --no-configuration-cache` |
+| Snapshots | `snapshotTest` |
 | Android, desktop, web and server builds | the Android AAR metadata check and compile, the desktop compile, the wasm development bundle, `:app:client:web-html:check`, `:app:server:smokeTestFatJar` |
 | iOS targets (macOS) | `:app:client:common` for the iOS simulator and device targets, the Subcutaneous harness's own tests on the iOS simulator |
 
@@ -69,18 +68,6 @@ Xcode app runs, so a change to it must be verified by actually launching the app
 **not** catch failures at wasm bundle time or runtime. For any web change, use the `ukpt-verify-web`
 skill to bundle and serve the app in a browser.
 
-## Configuration cache
-
-`--no-configuration-cache` is **required** on these tasks:
-
-- **Paparazzi tasks** (`recordPaparazzi`, `verifyPaparazzi`): under the configuration cache the R
-  class is dropped from the test runtime classpath and every snapshot test dies with
-  `ClassNotFoundException: <module>.R`.
-- **`allTests` on client modules**: a client module's `allTests` includes the snapshot host test, so
-  it needs `--no-configuration-cache` too (same R-class failure as above).
-
-Every other task, including the web webpack and dev-server tasks, is cache-clean.
-
 ## Compose HTML client
 
 Run, one at a time:
@@ -102,7 +89,7 @@ Every test class has one category annotation (the `ukpt-testing` skill). A categ
 given without a module path runs in every module that has it:
 ```
 ./gradlew unitTest wiringTest checkTest adapterTest componentTest
-./gradlew snapshotTest --no-configuration-cache
+./gradlew snapshotTest
 ```
 `componentTest` also runs each `:client` module's `jsTest`, which includes its commonTest classes
 compiled to JS. The JVM `test`/`jvmTest` tasks still run every category.
@@ -164,8 +151,8 @@ padded to the harness canvas.
 
 Record then verify goldens, per client module:
 ```
-./gradlew :feature:core:client:recordPaparazzi --no-configuration-cache
-./gradlew :feature:core:client:snapshotTest --no-configuration-cache
+./gradlew :feature:core:client:recordPaparazzi
+./gradlew :feature:core:client:snapshotTest
 ```
 
 Goldens are **directory-grouped** by the preview's declaring package and function name, so the golden
@@ -185,8 +172,6 @@ Per KMP module via the umbrella task, e.g.:
 ```
 ./gradlew :feature:core:api:allTests :feature:core:client:allTests
 ```
-A client module's `allTests` includes the snapshot host test, so it needs `--no-configuration-cache`
-(see Configuration cache above).
 
 Server coverage lives in **two** modules:
 ```
