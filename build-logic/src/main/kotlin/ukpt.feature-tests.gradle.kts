@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import ukpt.ArchiveNaming
 
@@ -90,7 +89,6 @@ kotlin {
     if ("ios" in hosts) iosSimulatorArm64()
 
     if ("wasmJs" in hosts) {
-        @OptIn(ExperimentalWasmDsl::class)
         wasmJs { browser() }
     }
 
