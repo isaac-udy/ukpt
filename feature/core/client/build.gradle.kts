@@ -21,15 +21,15 @@ kotlin {
             // Unified @Preview (androidx.compose.ui.tooling.preview.Preview) — multiplatform
             // since Compose 1.10, usable directly in common code. PreviewSnapshotTest discovers
             // annotated composables and snapshots them.
-            implementation(compose.preview)
+            implementation(libs.compose.uiToolingPreview)
 
-            implementation(compose.runtime)
-            implementation(compose.foundation)
-            implementation(compose.material3)
-            implementation(compose.materialIconsExtended)
-            implementation(compose.ui)
-            implementation(compose.components.resources)
-            implementation(compose.components.uiToolingPreview)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.foundation)
+            implementation(libs.compose.material3)
+            implementation(libs.compose.materialIconsExtended)
+            implementation(libs.compose.ui)
+            implementation(libs.compose.components.resources)
+            implementation(libs.compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
 
@@ -46,7 +46,7 @@ kotlin {
         }
         jvmTest.dependencies {
             implementation(projects.feature.core.tests)
-            implementation(compose.desktop.currentOs)
+            implementation(libs.compose.ui)
         }
         getByName("androidHostTest").dependencies {
             // The snapshot harness: preview discovery, directory-grouped goldens, the

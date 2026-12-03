@@ -125,7 +125,7 @@ robot covers one screen and lives in the feature's `:tests` module, `src/commonM
    shown.
 
 A `:client` module's `jvmTest` depends on its own `:tests` module for the robots, and on
-`compose.desktop.currentOs`.
+`libs.compose.ui`, whose desktop artifact contains the Skia binaries for every desktop OS.
 
 ## Subcutaneous tests
 

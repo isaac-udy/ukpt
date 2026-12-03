@@ -27,8 +27,8 @@ kotlin {
         wasmJsMain.dependencies {
             implementation(projects.app.client.common)
 
-            implementation(compose.runtime)
-            implementation(compose.ui)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.ui)
             implementation(libs.ktor.clientJs)
             implementation(libs.kotlinx.browser)
         }

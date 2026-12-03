@@ -13,7 +13,7 @@ if the two ever disagree.
 Wraps a material component and styles it entirely from tokens. Prefer this basis unless the project
 has a reason not to: it inherits semantics, minimum touch targets, state layers, ripple and focus.
 
-Requires `api(compose.material3)` in `platform/client/design/build.gradle.kts` — material types now
+Requires `api(libs.compose.material3)` in `platform/client/design/build.gradle.kts` — material types now
 appear in the primitive's own surface.
 
 ```kotlin

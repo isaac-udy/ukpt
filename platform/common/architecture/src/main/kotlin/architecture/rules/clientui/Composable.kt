@@ -27,7 +27,7 @@ import architecture.rules.testing.SnapshotTest
     `@Preview` to a composable causes a snapshot to be generated for that composable.
 
     * **Note:** Use the unified `@Preview` (`androidx.compose.ui.tooling.preview.Preview`)
-      directly in common code; `compose.preview` must be a `commonMain` dependency. The same
+      directly in common code; `libs.compose.uiToolingPreview` must be a `commonMain` dependency. The same
       previews render in the IDE.
     * **Note:** Add a `@Preview` per meaningful state as a screen grows. For async screens the meaningful states are: Loading, Error, populated Success, and legitimately-empty Success.
     * **Note:** A screen's `@Preview`(s) live in the same file as the `[Name]ScreenContent` they

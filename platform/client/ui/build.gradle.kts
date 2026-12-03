@@ -21,10 +21,10 @@ kotlin {
             // Unlike :platform:client:design, this module MAY depend on navigation and DI — that
             // separation is the whole reason it exists (see DesignSystemRules.noNavigationOrDi).
             // Uncomment as the first real component needs them, matching :feature:core:client:
-            //   implementation(compose.material3)                  // Material3 building blocks
-            //   implementation(compose.preview)                    // @Preview, found by PreviewSnapshotTest
-            //   implementation(compose.components.uiToolingPreview)
-            //   implementation(compose.components.resources)       // bundled assets (fonts, drawables)
+            //   implementation(libs.compose.material3)                  // Material3 building blocks
+            //   implementation(libs.compose.uiToolingPreview)                    // @Preview, found by PreviewSnapshotTest
+            //   implementation(libs.compose.components.uiToolingPreview)
+            //   implementation(libs.compose.components.resources)       // bundled assets (fonts, drawables)
             //   implementation(libs.enro.core)                     // navigation — add libs.enro.processor via KSP
             //   implementation(libs.koin.core)                     // dependency injection
             //   implementation(libs.udytils.ui)                    // shared udytils UI helpers
