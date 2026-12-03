@@ -32,7 +32,14 @@
         }
 
         html {
+            height: 100%;
             background: var(--boot-background);
+        }
+
+        /* ComposeViewport(document.body) sizes the app to the body, so the body fills the window. */
+        body {
+            height: 100%;
+            margin: 0;
         }
 
         .boot,
