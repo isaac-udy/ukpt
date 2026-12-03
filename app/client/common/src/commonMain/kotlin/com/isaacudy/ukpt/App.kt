@@ -6,6 +6,7 @@ import androidx.compose.ui.Modifier
 import dev.enro.ui.NavigationDisplay
 import feature.ukpt.client.ui.UkptDestination
 import org.koin.compose.KoinApplication
+import org.koin.dsl.koinConfiguration
 import platform.design.ProvideUkptViewport
 import platform.design.UkptTheme
 
@@ -13,7 +14,7 @@ import platform.design.UkptTheme
 fun App() {
     // Start Koin for the composition. The Enro ViewModel factory (in UkptNavigation)
     // resolves ViewModels from this Koin scope.
-    KoinApplication(application = { modules(clientDependencies) }) {
+    KoinApplication(configuration = koinConfiguration { modules(clientDependencies) }) {
         AppContent()
     }
 }

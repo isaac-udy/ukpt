@@ -18,7 +18,7 @@ import dev.isaacudy.udytils.architecture.*
         runComposeUiTest {
             setContent {
                 CompositionLocalProvider(LocalRootContext provides rootContext) {
-                    KoinApplication(application = { modules(clientDependencies + clientEdges) }) {
+                    KoinApplication(configuration = koinConfiguration { modules(clientDependencies + clientEdges) }) {
                         AppContent()
                     }
                 }

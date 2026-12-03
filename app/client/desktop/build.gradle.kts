@@ -11,7 +11,8 @@ private val projectNamespace = providers.gradleProperty("ukpt.projectNamespace")
 dependencies {
     implementation(projects.app.client.common)
 
-    implementation(compose.desktop.currentOs)
+    implementation(libs.compose.ui)
+    implementation(libs.compose.foundation)
     implementation(libs.kotlinx.coroutinesSwing)
     implementation(libs.udytils.traceOtlp)
     implementation(libs.ktor.clientCio)

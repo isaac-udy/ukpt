@@ -1,4 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
@@ -8,7 +7,6 @@ plugins {
 }
 
 kotlin {
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         outputModuleName.set("App")
         // A local, not project.projectDir inside the block: the webpack config is stored in the
@@ -29,8 +27,8 @@ kotlin {
         wasmJsMain.dependencies {
             implementation(projects.app.client.common)
 
-            implementation(compose.runtime)
-            implementation(compose.ui)
+            implementation(libs.compose.runtime)
+            implementation(libs.compose.ui)
             implementation(libs.ktor.clientJs)
             implementation(libs.kotlinx.browser)
         }

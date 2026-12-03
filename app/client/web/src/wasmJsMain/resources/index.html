@@ -32,7 +32,14 @@
         }
 
         html {
+            height: 100%;
             background: var(--boot-background);
+        }
+
+        /* ComposeViewport(document.body) sizes the app to the body, so the body fills the window. */
+        body {
+            height: 100%;
+            margin: 0;
         }
 
         .boot,
@@ -150,10 +157,9 @@
         }
     </style>
     <script type="application/javascript">
-        // WebGL pre-flight. skiko (Compose's web renderer) acquires a WebGL context at startup;
-        // when the browser can't provide one — hardware acceleration off, GPU blocklisted, or
-        // contexts exhausted — it dies with an uncaught "getParameter of undefined" and the page
-        // stays blank. The renderer is the broken part, so the message can't come from Compose:
+        // WebGL pre-flight. skiko (Compose's web renderer) acquires a WebGL 2 context at startup;
+        // when the browser can't provide one — hardware acceleration off, GPU blocklisted, WebGL 1
+        // only, or contexts exhausted — Compose fails and the page stays blank. The renderer is the broken part, so the message can't come from Compose:
         // probe here, before the bundle loads, and on failure reveal the .boot-fallback markup
         // instead of loading (and trapping) the app.
         (function () {
@@ -161,8 +167,7 @@
             function webGlAvailable() {
                 try {
                     var c = document.createElement("canvas");
-                    var gl = c.getContext("webgl2") || c.getContext("webgl") ||
-                        c.getContext("experimental-webgl");
+                    var gl = c.getContext("webgl2");
                     if (!gl) return false;
                     // Release the probe context so it doesn't occupy one of the browser's limited
                     // WebGL slots.
@@ -202,7 +207,7 @@
 <div class="boot-fallback" id="boot-fallback" role="alert">
     <h1 class="boot-fallback-title">Graphics acceleration is off</h1>
     <p class="boot-fallback-message">
-        This app renders with WebGL, which your browser isn’t providing — usually because hardware
+        This app renders with WebGL 2, which your browser isn’t providing — usually because hardware
         acceleration is turned off. Turn it on in your browser settings (Chrome or Edge:
         <b>Settings → System</b>) and relaunch, or open the app in a different browser.
     </p>

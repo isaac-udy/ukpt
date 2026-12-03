@@ -8,6 +8,7 @@ import feature.ukpt.tests.greetingHistory
 import feature.ukpt.tests.onConfirmResetDialog
 import feature.ukpt.tests.onUkptScreen
 import org.koin.compose.KoinApplication
+import org.koin.dsl.koinConfiguration
 import platform.testing.EndToEndTest
 import platform.testing.robots.asUser
 import platform.testing.subcutaneous.inProcessServer
@@ -25,7 +26,7 @@ class GreetingJourneyTest {
         runComposeUiTest {
             setContent {
                 CompositionLocalProvider(LocalRootContext provides rootContext) {
-                    KoinApplication(application = { modules(clientDependencies + clientEdges) }) {
+                    KoinApplication(configuration = koinConfiguration { modules(clientDependencies + clientEdges) }) {
                         AppContent()
                     }
                 }

@@ -35,17 +35,7 @@ fun guessFullyQualifiedName(
     val importMatchedName = file.imports
         .map { it.name }
         .firstOrNull { importName ->
-            baseName.split(".").fold("") { acc, s ->
-                val name = when {
-                    acc.isEmpty() -> s
-                    else -> "$acc.$s"
-                }
-                when {
-                    importName.endsWith(name) -> return@firstOrNull true
-                    else -> acc
-                }
-            }
-            return@firstOrNull false
+            baseName.split(".").any { segment -> importName.endsWith(segment) }
         }
     if (importMatchedName != null) return importMatchedName
     // If the type has not been imported, it must be in the same package as the
