@@ -115,16 +115,14 @@
         }
 
         .boot-bar {
-            /* scaleX, not width: a width change needs main-thread layout, and the main thread is
-               busy while the wasm binaries compile, so the bar would stall. A transform animates
-               on the compositor thread. */
+            /* No transition: Safari restarts a transition retargeted on every chunk from a stale
+               position, so the bar jumps backwards. */
             width: 100%;
             height: 100%;
             border-radius: inherit;
             background: var(--boot-accent);
             transform: scaleX(0);
             transform-origin: left center;
-            transition: transform 150ms linear;
         }
 
         .boot-percent {
@@ -153,7 +151,6 @@
         @media (prefers-reduced-motion: reduce) {
             .boot-spinner { animation: none; }
             .boot-status { animation: none; }
-            .boot-bar { transition: none; }
         }
     </style>
     <script type="application/javascript">
@@ -305,6 +302,7 @@
         var sampleBytes = 0;  // and how much of it has arrived
         var revealed = false;
         var finished = false;
+        var paintScheduled = false;
 
         function paint() {
             var fraction = loaded / total;
@@ -313,6 +311,16 @@
             barEl.style.transform = "scaleX(" + fraction + ")";
             percentEl.textContent = whole + "%";
             progressEl.setAttribute("aria-valuenow", String(whole));
+        }
+
+        // Chunks arrive more often than frames, so the bar paints at most once per frame.
+        function schedulePaint() {
+            if (paintScheduled) return;
+            paintScheduled = true;
+            requestAnimationFrame(function () {
+                paintScheduled = false;
+                if (!finished) paint();
+            });
         }
 
         // Shows the bar only once the remaining download, at the current response's rate, would
@@ -347,6 +355,8 @@
                 handBackToSpinner();
                 return;
             }
+            // Synchronous: module compilation blocks the main thread after the last chunk, so a
+            // paint deferred to the next frame never shows.
             paint();
             setTimeout(handBackToSpinner, HOLD_AT_FULL_MS);
         }
@@ -355,8 +365,9 @@
             if (!count) return;
             loaded += count;
             sampleBytes += count;
-            if (revealed) paint(); else considerReveal();
             if (loaded / total >= 0.999) finish();
+            else if (revealed) schedulePaint();
+            else considerReveal();
         }
 
         // Preserves status, statusText and headers: instantiateStreaming rejects a response not
