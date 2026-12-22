@@ -99,6 +99,8 @@ includes and 7.62 s with unrestricted instrumentation. Both coverage runs produc
 
 While iterating, run only the tests the change affects: `ukpt-testing`, "Development loop", maps each kind of change to its tasks. Before handing back a feature, run the feature's own categories. Before opening a pull request, compile every platform (client + server) and run every category: the `ukpt-verify` sweep. CI (`.github/workflows/ci.yml`) runs the same sweep on every pull request.
 
+A failed build lists its failures at the end of the output and writes `summary.md` and an HTML report to `build/reports/build-failures/`. Read the summary before the build log. Details: `ukpt-verify`, "Reading a failed build".
+
 ## Reference
 
 - `ukpt-run` — per-platform run commands, dev database setup and env switches.

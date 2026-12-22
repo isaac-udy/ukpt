@@ -1,0 +1,26 @@
+name: Upload the build report
+description: Uploads the report that a failed Gradle build wrote, and links the HTML file from the step summary.
+
+runs:
+  using: composite
+  steps:
+    # An unzipped artifact opens in the browser. Its name is the file name, which contains the job id.
+    - name: Upload the HTML report
+      id: report
+      uses: actions/upload-artifact@v7
+      with:
+        path: build/reports/build-failures/*.html
+        archive: false
+        if-no-files-found: ignore
+    - name: Link the HTML report
+      if: steps.report.outputs.artifact-url
+      shell: bash
+      env:
+        REPORT_URL: ${{ steps.report.outputs.artifact-url }}
+      run: echo "[Open the HTML report]($REPORT_URL)" >> "$GITHUB_STEP_SUMMARY"
+    - name: Upload the test results and images
+      uses: actions/upload-artifact@v7
+      with:
+        name: evidence-${{ github.job }}
+        path: build/reports/build-failures/evidence/
+        if-no-files-found: ignore

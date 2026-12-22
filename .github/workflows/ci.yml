@@ -27,21 +27,26 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           validate-wrappers: true
-      - name: Template and architecture rules
-        run: ./gradlew validateTemplate verifyArchitecture --continue
-      - name: Build-logic tests
-        run: ./gradlew -p build-logic test
-      # componentTest also runs each :client module's jsTest, in headless Chrome.
-      - name: Tests by category
-        run: ./gradlew unitTest checkTest wiringTest adapterTest componentTest subcutaneousJvmTest subcutaneousAndroidHostTest endToEndTest --continue
-      - name: Subcutaneous harness on the JVM, wasm and JS
-        run: ./gradlew :platform:common:subcutaneous:jvmTest :platform:common:subcutaneous:wasmJsBrowserTest :platform:common:subcutaneous:jsBrowserTest --continue
-      - name: Upload test reports
+      # One Gradle call, so that one failure does not stop the other tasks and one report has every failure.
+      # componentTest also runs each :client module's jsTest, in headless Chrome. The last three tasks
+      # are the Subcutaneous harness's own tests.
+      - name: Rules and tests
+        env:
+          BUILD_REPORT_TITLE: Rules and tests
+        run: >-
+          ./gradlew
+          validateTemplate
+          verifyArchitecture
+          :build-logic:test
+          unitTest checkTest wiringTest adapterTest componentTest
+          subcutaneousJvmTest subcutaneousAndroidHostTest endToEndTest
+          :platform:common:subcutaneous:jvmTest
+          :platform:common:subcutaneous:wasmJsBrowserTest
+          :platform:common:subcutaneous:jsBrowserTest
+          --continue
+      - name: Upload the build report
         if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-reports
-          path: '**/build/reports/tests/'
+        uses: ./.github/actions/upload-build-report
 
   snapshots:
     name: Snapshots
@@ -59,14 +64,13 @@ jobs:
           java-version: 21
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Verify snapshots
+      - name: Snapshots
+        env:
+          BUILD_REPORT_TITLE: Snapshots
         run: ./gradlew snapshotTest --continue
-      - name: Upload snapshot failures
+      - name: Upload the build report
         if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: snapshot-failures
-          path: '**/build/paparazzi/failures/'
+        uses: ./.github/actions/upload-build-report
 
   builds:
     name: Android, desktop, web and server builds
@@ -87,6 +91,8 @@ jobs:
       # checkDebugAarMetadata is where minimum AGP and compileSdk are enforced; web-html:check builds
       # the production bundle and runs verifyHtmlBundle.
       - name: Build
+        env:
+          BUILD_REPORT_TITLE: Android, desktop, web and server builds
         run: >-
           ./gradlew
           :app:client:android:checkDebugAarMetadata
@@ -96,6 +102,9 @@ jobs:
           :app:client:web-html:check
           :app:server:smokeTestFatJar
           --continue
+      - name: Upload the build report
+        if: failure()
+        uses: ./.github/actions/upload-build-report
 
   ios:
     name: iOS targets
@@ -118,7 +127,15 @@ jobs:
           key: konan-${{ runner.os }}-${{ hashFiles('gradle/libs.versions.toml') }}
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-      - name: Compile iOS targets
-        run: ./gradlew :app:client:common:compileKotlinIosSimulatorArm64 :app:client:common:compileKotlinIosArm64 --continue
-      - name: Subcutaneous harness on the iOS simulator
-        run: ./gradlew :platform:common:subcutaneous:iosSimulatorArm64Test
+      - name: iOS targets
+        env:
+          BUILD_REPORT_TITLE: iOS targets
+        run: >-
+          ./gradlew
+          :app:client:common:compileKotlinIosSimulatorArm64
+          :app:client:common:compileKotlinIosArm64
+          :platform:common:subcutaneous:iosSimulatorArm64Test
+          --continue
+      - name: Upload the build report
+        if: failure()
+        uses: ./.github/actions/upload-build-report
