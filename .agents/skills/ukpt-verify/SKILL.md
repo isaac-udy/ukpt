@@ -50,6 +50,9 @@ tests, failed snapshots and other failed tasks. The report is written by the
   the browser. The `evidence-<job>` artifact contains Gradle's results of the failed test tasks and the
   snapshot images. The pull request diff shows an annotation for each compile error, broken
   architecture rule and failed snapshot, at most 10 for each step.
+- **No report:** a build that fails before the root project applies the plugin writes no report. An
+  example is a plugin download that fails while Gradle reads `settings.gradle.kts`. Read the step's
+  log.
 
 For web/wasm bundle and runtime verification, use the `ukpt-verify-web` skill — it covers the four
 wasm-only failure modes that compilation misses. The Compose HTML client is covered below and in
