@@ -1,5 +1,7 @@
 rootProject.name = providers.gradleProperty("ukpt.projectName").get()
 
+check(System.getenv("GITHUB_JOB") != "snapshots") { "Deliberate settings failure" }
+
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
 pluginManagement {
