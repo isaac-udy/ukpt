@@ -118,5 +118,7 @@ includeBuild("embedded-udytils") {
         substitute(module("dev.isaacudy.udytils:architecture-gradle-plugin")).using(project(":architecture-gradle-plugin"))
         substitute(module("dev.isaacudy.udytils:atlas-core")).using(project(":atlas-core"))
         substitute(module("dev.isaacudy.udytils:atlas-gradle-plugin")).using(project(":atlas-gradle-plugin"))
+        substitute(module("dev.isaacudy.udytils:build-report-core")).using(project(":build-report:core"))
+        substitute(module("dev.isaacudy.udytils:build-report-gradle-plugin")).using(project(":build-report:gradle-plugin"))
     }
 }

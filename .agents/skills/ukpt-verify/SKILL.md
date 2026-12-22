@@ -22,7 +22,7 @@ parallel jobs:
 
 | Job | Runs |
 | --- | --- |
-| Rules and tests | `validateTemplate`, `verifyArchitecture`, `-p build-logic test`, every test category except snapshots, the Subcutaneous harness's own tests on the JVM, wasm and JS |
+| Rules and tests | `validateTemplate`, `verifyArchitecture`, `:build-logic:test`, every test category except snapshots, the Subcutaneous harness's own tests on the JVM, wasm and JS |
 | Snapshots | `snapshotTest` |
 | Android, desktop, web and server builds | the Android AAR metadata check and compile, the desktop compile, the wasm development bundle, `:app:client:web-html:check`, `:app:server:smokeTestFatJar` |
 | iOS targets (macOS) | `:app:client:common` for the iOS simulator and device targets, the Subcutaneous harness's own tests on the iOS simulator |
@@ -30,8 +30,29 @@ parallel jobs:
 CI may run one host that `ukpt.subcutaneousHosts` lists, such as `subcutaneousJvmTest` when the
 list contains `jvm`; a project removes the other host tasks from the tests job. A project that
 runs `ios`, `wasmJs` or `js` in CI adds that host's task (`subcutaneousIosSimulatorArm64Test` to
-the iOS job, `subcutaneousWasmJsTest` or `subcutaneousJsTest` to the tests job). A failed run uploads the test reports (`test-reports`) or the Paparazzi failure images
-(`snapshot-failures`) as artifacts. A project adds its own jobs and deploy steps to the same file.
+the iOS job, `subcutaneousWasmJsTest` or `subcutaneousJsTest` to the tests job). A project adds its own jobs and deploy steps to the same file.
+
+Each job runs its tasks in one Gradle call with `--continue`, so the job's one report has every
+failure. The step's `BUILD_REPORT_TITLE` is the report's title. A project's own job sets the variable
+on its Gradle step and ends with the `.github/actions/upload-build-report` action.
+
+## Reading a failed build
+
+A failed build writes a report, locally and in CI: compile errors, broken architecture rules, failed
+tests, failed snapshots and other failed tasks. The report is written by the
+`dev.isaacudy.udytils.build-report` plugin, which the root `build.gradle.kts` applies.
+
+- **Locally:** the end of the build output lists the failures. The folder `build-failures` under the root
+  project's `build/reports/` contains `summary.md` and `build-failures.html`. The HTML file has the
+  snapshot images and stack traces. A passing build deletes the folder. Read `summary.md` before the
+  build log.
+- **In CI:** the run's summary page shows the same Markdown and a link to the HTML file, which opens in
+  the browser. The `evidence-<job>` artifact contains Gradle's results of the failed test tasks and the
+  snapshot images. The pull request diff shows an annotation for each compile error, broken
+  architecture rule and failed snapshot, at most 10 for each step.
+- **No report:** a build that fails before the root project applies the plugin writes no report. An
+  example is a plugin download that fails while Gradle reads `settings.gradle.kts`. Read the step's
+  log.
 
 For web/wasm bundle and runtime verification, use the `ukpt-verify-web` skill — it covers the four
 wasm-only failure modes that compilation misses. The Compose HTML client is covered below and in

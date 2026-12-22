@@ -19,6 +19,9 @@ buildscript {
 
         // The tracing plugins, applied by :feature modules and :app:client:telemetry.
         classpath(libs.udytils.traceGradlePlugin)
+
+        // The build report plugin, applied below: one report of the failures of a build.
+        classpath(libs.udytils.buildReportGradlePlugin)
     }
 }
 
@@ -91,3 +94,4 @@ mutation {
 // their plugins block inherits the root classpath; the root must apply() directly.
 apply(plugin = "dev.isaacudy.udytils.atlas")
 apply(plugin = "dev.isaacudy.udytils.trace-viewer")
+apply(plugin = "dev.isaacudy.udytils.build-report")
