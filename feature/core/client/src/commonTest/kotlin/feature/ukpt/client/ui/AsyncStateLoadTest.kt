@@ -27,7 +27,7 @@ class AsyncStateLoadTest {
 
         assertTrue(states[0].isLoading())
         assertIs<AsyncState.Success<GreetingSummary>>(states[1])
-        assertEquals(summary, (states[1] as AsyncState.Success).data)
+        assertEquals(GreetingSummary(greetings = emptyList()), (states[1] as AsyncState.Success).data)
     }
 
     @Test

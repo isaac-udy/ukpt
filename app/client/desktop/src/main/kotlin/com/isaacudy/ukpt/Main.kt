@@ -40,3 +40,6 @@ fun main() {
 
 /** Set to an OTLP/HTTP traces endpoint, such as http://localhost:4318/v1/traces, to export spans. */
 private const val TRACE_EXPORT = "UKPT_TRACE_EXPORT"
+
+internal val missing: String = notDefinedAnywhere
+internal val wrongType: Int = "text"

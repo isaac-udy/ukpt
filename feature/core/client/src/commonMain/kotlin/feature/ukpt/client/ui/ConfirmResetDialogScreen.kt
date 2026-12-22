@@ -36,7 +36,7 @@ internal fun ConfirmResetDialogScreenContent(
         modifier = Modifier.testTag(ConfirmResetDialogTags.Dialog),
         title = {
             Text(
-                text = "Reset greeting count?",
+                text = "Reset the greeting count now?",
                 style = UkptTheme.typography.title,
             )
         },
